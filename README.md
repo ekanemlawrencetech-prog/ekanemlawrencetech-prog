@@ -81,4 +81,4 @@ Remote opportunities and collaborations involving:
 ## Connect
 
 - **GitHub:** [ekanemlawrencetech-prog](https://github.com/ekanemlawrencetech-prog)
-- **LinkedIn:** [Add your LinkedIn profile URL]
+- **LinkedIn:** [Connect with me on LinkedIn](https://www.linkedin.com/in/lawrence-ekanem-0b6574438/)
