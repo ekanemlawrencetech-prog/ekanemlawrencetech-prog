@@ -144,6 +144,13 @@
     :focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skip-link{transition:none}}
     @media(max-width:360px){.wrap{width:calc(100% - 24px)}.nav{gap:7px}.brand{font-size:12px;letter-spacing:.04em}.navlinks{gap:5px;font-size:9px}}
+
+    /* Scroll-triggered typing effect: additive, layout-preserving */
+    .typing-char{opacity:0;transition:opacity .02s linear}
+    .typing-char.is-typed{opacity:1}
+    .typing-cursor{display:inline-block;width:.075em;height:.92em;margin-left:.04em;vertical-align:-.08em;background:currentColor;animation:typingCursorBlink .75s steps(2,start) infinite}
+    @keyframes typingCursorBlink{to{visibility:hidden}}
+    @media(prefers-reduced-motion:reduce){.typing-char{opacity:1!important;transition:none!important}.typing-cursor{display:none!important}}
   </style>
 </head>
 <body>
@@ -307,6 +314,86 @@
         }
       }, { passive: true });
       updateDepth();
+    })();
+  </script>
+
+
+  <script data-scroll-typing>
+    (() => {
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+      // Animate headings and paragraph copy only. Navigation, links, buttons and labels are untouched.
+      const targets = Array.from(document.querySelectorAll("main h1, main h2, main h3, main p"))
+        .filter(element => element.textContent.trim() && !element.closest("a, button, nav, .navlinks"));
+
+      const prepared = [];
+      const segmenter = typeof Intl !== "undefined" && Intl.Segmenter
+        ? new Intl.Segmenter(undefined, {granularity:"grapheme"})
+        : null;
+
+      targets.forEach(element => {
+        const fullText = element.textContent;
+        if (!fullText.trim()) return;
+        element.setAttribute("aria-label", fullText);
+
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        const characterSpans = [];
+        textNodes.forEach(node => {
+          const value = node.nodeValue;
+          if (!value || !value.trim()) return;
+          const pieces = segmenter
+            ? Array.from(segmenter.segment(value), part => part.segment)
+            : Array.from(value);
+          const fragment = document.createDocumentFragment();
+          pieces.forEach(piece => {
+            if (/^\s+$/.test(piece)) {
+              fragment.appendChild(document.createTextNode(piece));
+            } else {
+              const span = document.createElement("span");
+              span.className = "typing-char";
+              span.setAttribute("aria-hidden", "true");
+              span.textContent = piece;
+              fragment.appendChild(span);
+              characterSpans.push(span);
+            }
+          });
+          node.parentNode.replaceChild(fragment, node);
+        });
+
+        if (!characterSpans.length) return;
+        const cursor = document.createElement("span");
+        cursor.className = "typing-cursor";
+        cursor.setAttribute("aria-hidden", "true");
+        element.appendChild(cursor);
+        prepared.push({element, characterSpans, cursor});
+      });
+
+      if (!prepared.length) return;
+      document.documentElement.classList.add("typing-ready");
+
+      const observer = new IntersectionObserver((entries, activeObserver) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const item = prepared.find(candidate => candidate.element === entry.target);
+          if (!item) return;
+          activeObserver.unobserve(entry.target);
+
+          const count = item.characterSpans.length;
+          const interval = Math.min(38, 3000 / count);
+          item.characterSpans.forEach((character, index) => {
+            window.setTimeout(() => {
+              character.classList.add("is-typed");
+              if (index === count - 1) item.cursor.remove();
+            }, Math.round(index * interval));
+          });
+        });
+      }, {threshold:0.08, rootMargin:"0px 0px -35px 0px"});
+
+      prepared.forEach(item => observer.observe(item.element));
     })();
   </script>
 
