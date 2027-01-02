@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lawrence Ekanem — AI automation developer building practical workflows, integrations and useful software tools.">
+  <meta name="description" content="Lawrence Ekanem — AI automation developer building intelligent workflows, reliable integrations and practical software solutions.">
   <meta name="theme-color" content="#0b1020">
-  <title>Lawrence Ekanem — AI Automation & Workflow Developer</title>
+  <title>Lawrence Ekanem | AI Automation Developer & Builder</title>
   <style>
     :root{--bg:#090e1b;--panel:#111a2d;--panel2:#151f35;--text:#eef3ff;--muted:#a4b0c6;--line:rgba(174,194,230,.15);--accent:#72e0c0;--blue:#82aaff;--max:1160px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 0%,#172a43 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -15,12 +15,37 @@
     .about{display:grid;grid-template-columns:1fr 1fr;gap:50px}.about p{color:var(--muted)}.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.skill{padding:15px;border:1px solid var(--line);border-radius:10px;background:#10192a}.skill b{display:block;font-size:14px}.skill span{color:var(--muted);font-size:12px}
     .experience{display:grid;grid-template-columns:180px 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}.experience .date{color:var(--accent);font-size:13px;font-weight:700}.experience h3{margin:0 0 5px}.experience p{margin:0;color:var(--muted);font-size:14px}.contact{border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#14253a,#11192b);padding:36px;display:flex;justify-content:space-between;align-items:center;gap:28px}.contact h2{margin:0 0 8px;font-size:30px}.contact p{color:var(--muted);margin:0}.contact-links{display:flex;gap:12px;flex-wrap:wrap}.footer{padding:30px 0;color:#7f8ca4;font-size:12px;display:flex;justify-content:space-between;gap:20px}
     @media(max-width:760px){.navlinks{gap:12px;font-size:12px}.hero{grid-template-columns:1fr;padding:72px 0;gap:36px}.hero-card{max-width:520px}.grid,.about{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.experience{grid-template-columns:1fr;gap:5px}.contact{display:block}.contact-links{margin-top:22px}}@media(max-width:460px){.wrap{width:min(100% - 30px,var(--max))}.nav{height:68px}.navlinks a:nth-child(2){display:none}.hero h1{font-size:43px}.project{padding:20px}}
+
+    /* Refined portfolio styling */
+    :root{--max:1200px;--accent:#79e5c5;--blue:#91b4ff}
+    body{background:radial-gradient(ellipse at 80% -8%,rgba(57,111,153,.26),transparent 38%),linear-gradient(180deg,#080d19 0%,#0b1222 55%,#080d19 100%)}
+    .brand{font-size:15px;letter-spacing:.08em}
+    .hero{padding-top:116px;padding-bottom:108px;gap:72px}
+    .hero h1{max-width:800px;font-weight:800}
+    .lead{line-height:1.8;color:#c2cde0}
+    .hero-card{backdrop-filter:blur(12px);border-color:rgba(145,180,255,.2);box-shadow:0 30px 100px rgba(0,0,0,.32)}
+    .orb{box-shadow:0 10px 32px rgba(121,229,197,.18)}
+    section{padding:88px 0}
+    .section-head{margin-bottom:36px}
+    .section-head h2{font-weight:780}
+    .project{position:relative;overflow:hidden;padding:28px;min-height:250px;background:linear-gradient(145deg,rgba(22,35,58,.96),rgba(12,20,36,.98));border-color:rgba(174,194,230,.17);box-shadow:0 14px 38px rgba(0,0,0,.12)}
+    .project:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,var(--accent),transparent);opacity:.65}
+    .project h3{font-size:22px;line-height:1.25}
+    .project p{line-height:1.75}
+    .tag{letter-spacing:.1em}
+    .status{background:rgba(121,229,197,.08);border-color:rgba(121,229,197,.28);color:var(--accent)}
+    .skill{background:linear-gradient(145deg,#121e32,#0e1728);padding:18px}
+    .contact{background:radial-gradient(circle at 100% 0%,rgba(121,229,197,.12),transparent 45%),linear-gradient(120deg,#14253a,#10192b);padding:42px}
+    .btn{transition:transform .2s ease,border-color .2s ease,background .2s ease}
+    .btn:hover{border-color:rgba(121,229,197,.55)}
+    .footer{border-top:1px solid var(--line);margin-top:30px}
+    @media(max-width:760px){.hero{padding:76px 0;gap:38px}section{padding:66px 0}.project{padding:23px}}
   </style>
 </head>
 <body>
   <header class="wrap nav">
     <a class="brand" href="#top">LAWRENCE<span>.</span></a>
-    <nav class="navlinks" aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+    <nav class="navlinks" aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#approach">Approach</a><a href="#contact">Contact</a></nav>
   </header>
   <main>
     <div class="wrap hero" id="top">
@@ -39,14 +64,23 @@
     </div>
 
     <section id="work"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">Selected work</div><h2>Projects I've been building</h2></div><p>A mix of automation workflows, software prototypes and practical builds. Each project is labelled honestly by its current stage.</p></div>
+      <div class="section-head"><div><div class="eyebrow">Selected work</div><h2>Projects I've been building</h2></div><p>A selection of practical automation systems, AI tools and software builds focused on solving real workflow problems.</p></div>
       <div class="grid">
-        <article class="project"><div class="project-top"><span class="tag">Multi-school platform</span><span class="status">Prototype</span></div><h3>SchoolConnect</h3><p>A multi-school AI assistant platform concept with a central control centre for onboarding schools, configuring their information and managing activation. Planned features include student enquiries, announcements and parent support.</p><div class="tools">Platform design · AI assistant · Admin workflows</div></article>
-        <article class="project"><div class="project-top"><span class="tag">Data quality tool</span><span class="status">In development</span></div><h3>ClearSheet</h3><p>An AI-assisted spreadsheet cleaning tool focused on validating uploaded data, applying controlled corrections and reporting errors and warnings. Built with local encrypted storage and tested against problematic file inputs.</p><div class="tools">Python · Data validation · SQLite · File handling</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Education technology</span></div><h3>SchoolConnect</h3><p>A multi-school AI assistant platform concept with a central control centre for onboarding schools, configuring their information and managing activation. Planned features include student enquiries, announcements and parent support.</p><div class="tools">Platform design · AI assistant · Admin workflows</div></article>
+        <article class="project"><div class="project-top"><span class="tag">AI & data quality</span></div><h3>ClearSheet</h3><p>An AI-assisted spreadsheet cleaning tool focused on validating uploaded data, applying controlled corrections and reporting errors and warnings. Built with local encrypted storage and tested against problematic file inputs.</p><div class="tools">Python · Data validation · SQLite · File handling</div></article>
         <article class="project"><div class="project-top"><span class="tag">Email automation</span><span class="status">Built & tested</span></div><h3>Email Intelligence & Deadline Tracker</h3><p>An n8n workflow that reviews incoming Gmail messages, highlights important information and sends Telegram alerts for urgent items or deadlines approaching within 48 hours, with a link back to the original email.</p><div class="tools">n8n · Gmail · Telegram · Workflow logic</div><a href="https://github.com/ekanemlawrencetech-prog/email-intelligence-deadline-tracker" target="_blank" rel="noreferrer">View GitHub repository ↗</a></article>
-        <article class="project"><div class="project-top"><span class="tag">Clinic workflow</span><span class="status">Cohort project</span></div><h3>Palmcrest Dental Clinic Automation</h3><p>A clinic feedback workflow that stores submitted feedback separately and sends an email notification when negative feedback needs attention. Designed and tested as a practical automation exercise.</p><div class="tools">n8n · Forms · Data storage · Email notifications</div><a href="https://github.com/ekanemlawrencetech-prog/palmcrest-dental-clinic-automation" target="_blank" rel="noreferrer">View GitHub repository ↗</a></article>
-        <article class="project"><div class="project-top"><span class="tag">Education assistant</span><span class="status">Working prototype</span></div><h3>Landmark College Assistant</h3><p>A website-embedded assistant concept for answering student and parent enquiries, sharing announcements and supporting staff-managed information through an authenticated admin area.</p><div class="tools">AI assistant · n8n backend concept · Admin dashboard</div></article>
-        <article class="project"><div class="project-top"><span class="tag">Business automation</span><span class="status">Planned build</span></div><h3>Clothing Store Order Management</h3><p>A planned workflow to organise clothing orders, track order stages and reduce manual follow-up for a small retail operation. This project is still on the roadmap.</p><div class="tools">Workflow automation · Order tracking · Notifications</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Healthcare automation</span></div><h3>Palmcrest Dental Clinic Automation</h3><p>A clinic feedback workflow that stores submitted feedback separately and sends an email notification when negative feedback needs attention. Designed and tested as a practical automation exercise.</p><div class="tools">n8n · Forms · Data storage · Email notifications</div><a href="https://github.com/ekanemlawrencetech-prog/palmcrest-dental-clinic-automation" target="_blank" rel="noreferrer">View GitHub repository ↗</a></article>
+        <article class="project"><div class="project-top"><span class="tag">Education technology</span></div><h3>Landmark College Assistant</h3><p>A website-embedded assistant concept for answering student and parent enquiries, sharing announcements and supporting staff-managed information through an authenticated admin area.</p><div class="tools">AI assistant · n8n backend concept · Admin dashboard</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Retail automation</span></div><h3>Clothing Store Order Management</h3><p>An order-management workflow for organising clothing orders, tracking order stages and reducing manual follow-up across the fulfilment process.</p><div class="tools">Workflow automation · Order tracking · Notifications</div></article>
+
+        <article class="project"><div class="project-top"><span class="tag">Python automation</span></div><h3>Python File Organizer</h3><p>A file-management utility that sorts files by type, cleans filenames, handles naming conflicts and records actions. Includes a dry-run option and safeguards that preserve original files.</p><div class="tools">Python · File handling · Logging · Automation</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Data processing</span></div><h3>Enquiry-to-Summary Pipeline</h3><p>A Python pipeline that cleans and validates incoming enquiries, categorises requests, identifies urgency, flags records for human review and produces structured summaries.</p><div class="tools">Python · CSV · Data validation · Workflow logic</div></article>
+        <article class="project"><div class="project-top"><span class="tag">API integration</span></div><h3>Booking Webhook Payload Validator</h3><p>A validator for booking-related JSON payloads that checks required fields, separates accepted and rejected records, explains validation failures and generates clean outputs.</p><div class="tools">Python · JSON · APIs · Webhooks · Testing</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Workflow design</span></div><h3>No-Code Workflow Blueprint</h3><p>An end-to-end enquiry-handling workflow covering intake, duplicate checks, validation, approval, notifications and human review points.</p><div class="tools">Workflow mapping · No-code automation · Process design</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Spreadsheet automation</span></div><h3>Spreadsheet Data Cleaning Automation</h3><p>A structured data-cleaning workflow for identifying inconsistent spreadsheet entries, validating records and producing clearer, more reliable datasets.</p><div class="tools">Data cleaning · Spreadsheet validation · Python</div></article>
+        <article class="project"><div class="project-top"><span class="tag">AI quality & evaluation</span></div><h3>Prompt Design & AI Output Evaluation</h3><p>Prompt-design and evaluation work focused on clear instructions, consistent output formats, realistic test cases and checking AI-generated responses against defined expectations.</p><div class="tools">Prompt engineering · AI evaluation · Test design</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Quality engineering</span></div><h3>Automation Reliability & Testing</h3><p>Test planning and reliability work covering normal and edge cases, error handling, validation, human-in-the-loop decisions and retesting after fixes.</p><div class="tools">Test planning · Error handling · Reliability · Documentation</div></article>
+        <article class="project"><div class="project-top"><span class="tag">AI knowledge systems</span></div><h3>Educational Knowledge Assistant</h3><p>An education-focused knowledge assistant designed to retrieve relevant information and help answer questions from a defined knowledge source.</p><div class="tools">AI assistant · Knowledge retrieval · Education</div></article>
       </div>
     </div></section>
 
@@ -62,10 +96,14 @@
       </div>
     </div></section>
 
-    <section id="experience"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">Experience & learning</div><h2>Building my skills through practice</h2></div></div>
-      <div class="experience"><div class="date">Dec 2026 — Present</div><div><h3>AI & Automation Intern</h3><p>Practical remote internship work involving process mapping, spreadsheet cleaning and validation, Python file handling, prompt evaluation and workflow requirements.</p></div></div>
-      <div class="experience"><div class="date">Ongoing learning</div><div><h3>AI Automation & Workflow Development</h3><p>Additional learning through TS Academy / Aurora Cohort and OpenAI Academy, alongside independent project work.</p></div></div>
+    <section id="approach"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">My approach</div><h2>How I turn ideas into useful systems</h2></div><p>I combine practical problem-solving with structured design, careful testing and clear documentation.</p></div>
+      <div class="grid">
+        <article class="project"><div class="project-top"><span class="tag">01 · Understand</span></div><h3>Map the process</h3><p>Understand the current workflow, identify bottlenecks and define what a successful result should look like.</p></article>
+        <article class="project"><div class="project-top"><span class="tag">02 · Build</span></div><h3>Connect the pieces</h3><p>Design the workflow, integrate the required tools and build around the real needs of the process.</p></article>
+        <article class="project"><div class="project-top"><span class="tag">03 · Validate</span></div><h3>Test real scenarios</h3><p>Check expected behaviour, edge cases, invalid inputs and situations that need human attention.</p></article>
+        <article class="project"><div class="project-top"><span class="tag">04 · Improve</span></div><h3>Make it dependable</h3><p>Refine the workflow, handle errors clearly and document how the solution works.</p></article>
+      </div>
     </div></section>
 
     <section id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">Let's connect</div><h2>Have a workflow worth improving?</h2><p>I'm open to remote opportunities, collaborations and practical automation projects.</p></div><div class="contact-links"><a class="btn primary" href="mailto:lawrenceekanemtech@gmail.com">Email me ↗</a><a class="btn" href="https://www.linkedin.com/in/lawrence-ekanem-0b6574438/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="btn" href="https://github.com/ekanemlawrencetech-prog" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></div></section>
