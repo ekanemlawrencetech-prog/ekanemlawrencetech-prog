@@ -151,6 +151,20 @@
     .typing-running::after{content:"";display:inline-block;height:.82em;border-right:2px solid currentColor;margin-left:2px;vertical-align:-.08em;animation:typing-caret .75s steps(1,end) infinite}
     @keyframes typing-caret{50%{opacity:0}}
     @media(prefers-reduced-motion:reduce){.typing-running::after{animation:none}}
+
+    /* Compact side-by-side About portrait */
+    .about{grid-template-columns:1fr}
+    .about-intro{grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:center}
+    .about-photo{width:220px;height:220px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;margin:0;justify-self:center}
+    .about-copy{min-width:0}
+    @media(max-width:760px){
+      .about-intro{grid-template-columns:170px minmax(0,1fr);gap:24px}
+      .about-photo{width:170px;height:170px}
+    }
+    @media(max-width:460px){
+      .about-intro{grid-template-columns:112px minmax(0,1fr);gap:16px}
+      .about-photo{width:112px;height:112px}
+    }
 </style>
 </head>
 <body>
