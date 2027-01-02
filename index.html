@@ -76,9 +76,36 @@
     @keyframes flowTravelVertical{0%{top:24px;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:calc(100% - 32px);opacity:0}}
     @media(prefers-reduced-motion:reduce){.process-flow:after{animation:none}}
 
+  
+    /* Gentle motion enhancements — additive only; existing design and content stay intact */
+    body{isolation:isolate}
+    .ambient-shape{position:fixed;z-index:-1;pointer-events:none;width:clamp(150px,22vw,300px);aspect-ratio:1;border-radius:50%;filter:blur(42px);opacity:.13;will-change:transform;transform:translate3d(0,var(--depth-y,0px),0);animation:ambientDrift 22s ease-in-out infinite alternate}
+    .ambient-shape-one{top:10%;left:-8%;background:radial-gradient(circle,rgba(121,229,197,.9),rgba(121,229,197,0) 70%)}
+    .ambient-shape-two{top:48%;right:-10%;width:clamp(170px,25vw,340px);background:radial-gradient(circle,rgba(145,180,255,.85),rgba(145,180,255,0) 70%);animation-duration:29s;animation-delay:-8s}
+    .ambient-shape-three{top:78%;left:34%;width:clamp(130px,18vw,240px);background:radial-gradient(circle,rgba(121,229,197,.7),rgba(121,229,197,0) 70%);animation-duration:25s;animation-delay:-13s}
+    @keyframes ambientDrift{0%{margin-top:0;margin-left:0}50%{margin-top:-24px;margin-left:12px}100%{margin-top:12px;margin-left:-10px}}
+    .hero-card{translate:0 0;animation:heroCardFloat 4s ease-in-out infinite;transform-style:preserve-3d;transition:transform .22s ease-out,box-shadow .22s ease-out;will-change:transform,translate}
+    @keyframes heroCardFloat{0%,100%{translate:0 0;box-shadow:0 30px 100px rgba(0,0,0,.32)}50%{translate:0 -15px;box-shadow:0 16px 54px rgba(0,0,0,.24)}}
+    .project,.skill,.hero-card img,img{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+    .project:hover{transform:translateY(-4px) scale(1.012)}
+    .skill:hover{transform:translateY(-3px) scale(1.01)}
+    .project img:hover,.hero-card img:hover,img:hover{transform:scale(1.025)}
+    .btn{transition:transform .22s ease,filter .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease}
+    .btn:hover{filter:brightness(1.07) saturate(1.06)}
+    html.motion-ready main>section,
+    html.motion-ready main>section .project,
+    html.motion-ready #about .skill,
+    html.motion-ready #contact .contact{opacity:0;transform:translate3d(0,22px,0);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+    html.motion-ready .motion-visible{opacity:1!important;transform:translate3d(0,0,0)!important}
+    @media(max-width:760px){.ambient-shape{opacity:.09;filter:blur(34px)}.hero-card{animation-duration:4.5s}.project:hover,.skill:hover{transform:translateY(-2px) scale(1.005)}}
+    @media(prefers-reduced-motion:reduce){.ambient-shape,.hero-card{animation:none!important;translate:none!important}.hero-card,.project,.skill,.btn,.project img,img{transition:none!important;transform:none!important}html.motion-ready main>section,html.motion-ready main>section .project,html.motion-ready #about .skill,html.motion-ready #contact .contact{opacity:1!important;transform:none!important;transition:none!important}}
+
   </style>
 </head>
 <body>
+  <div class="ambient-shape ambient-shape-one" aria-hidden="true"></div>
+  <div class="ambient-shape ambient-shape-two" aria-hidden="true"></div>
+  <div class="ambient-shape ambient-shape-three" aria-hidden="true"></div>
   <header class="wrap nav">
     <a class="brand" href="#top">LAWRENCE<span>.</span></a>
     <nav class="navlinks" aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#approach">Approach</a><a href="#contact">Contact</a></nav>
@@ -181,5 +208,62 @@
     <section id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">Let's connect</div><h2>Have a workflow worth improving?</h2><p>I'm open to remote opportunities, collaborations and practical automation projects.</p></div><div class="contact-links"><a class="btn primary" href="mailto:lawrenceekanemtech@gmail.com">Email me ↗</a><a class="btn" href="https://www.linkedin.com/in/lawrence-ekanem-0b6574438/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="btn" href="https://github.com/ekanemlawrencetech-prog" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></div></section>
   </main>
   <footer class="wrap footer"><span>© 2027 Lawrence Ekanem</span><span>Designed and built with care.</span></footer>
+
+  <script data-motion-enhancements>
+    (() => {
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const heroCard = document.querySelector(".hero-card");
+      const shapes = Array.from(document.querySelectorAll(".ambient-shape"));
+      if (reduceMotion) return;
+
+      // Reveal existing page sections and cards only as they enter the viewport.
+      const revealItems = document.querySelectorAll('main > section, main > section .project, #about .skill, #contact .contact');
+      if ("IntersectionObserver" in window) {
+        revealItems.forEach((item, index) => {
+          item.style.setProperty("--reveal-delay", item.matches(".project,.skill") ? (index % 4) * 65 + "ms" : "0ms");
+        });
+        document.documentElement.classList.add("motion-ready");
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("motion-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+        revealItems.forEach(item => revealObserver.observe(item));
+      }
+
+      // Subtle pointer tilt on the existing hero visual; disabled on touch devices.
+      if (heroCard && window.matchMedia("(pointer: fine)").matches) {
+        heroCard.addEventListener("pointermove", event => {
+          const rect = heroCard.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          heroCard.style.transform = "perspective(900px) rotateX(" + (-y * 4).toFixed(2) + "deg) rotateY(" + (x * 4).toFixed(2) + "deg)";
+        }, { passive: true });
+        heroCard.addEventListener("pointerleave", () => { heroCard.style.transform = ""; }, { passive: true });
+      }
+
+      // Move the decorative background at a fraction of the scroll speed.
+      let scrollQueued = false;
+      const updateDepth = () => {
+        const y = window.scrollY || 0;
+        shapes.forEach((shape, index) => {
+          const speed = [0.10, 0.16, 0.07][index] || 0.1;
+          shape.style.setProperty("--depth-y", (-y * speed).toFixed(1) + "px");
+        });
+        scrollQueued = false;
+      };
+      window.addEventListener("scroll", () => {
+        if (!scrollQueued) {
+          scrollQueued = true;
+          window.requestAnimationFrame(updateDepth);
+        }
+      }, { passive: true });
+      updateDepth();
+    })();
+  </script>
+
 </body>
 </html>
