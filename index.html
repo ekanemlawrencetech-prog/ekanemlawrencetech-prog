@@ -146,7 +146,7 @@
     @media(max-width:360px){.wrap{width:calc(100% - 24px)}.nav{gap:7px}.brand{font-size:12px;letter-spacing:.04em}.navlinks{gap:5px;font-size:9px}}
 
     /* Scroll-triggered typing effect: additive, layout-preserving */
-    .typing-char{opacity:0;transition:opacity .02s linear}
+    html.typing-ready .typing-char{opacity:0;transition:opacity .02s linear}
     .typing-char.is-typed{opacity:1}
     .typing-char.is-current{position:relative}
     .typing-char.is-current::after{content:"";position:absolute;left:100%;top:.04em;width:2px;height:.92em;background:currentColor;animation:typingCursorBlink .75s steps(2,start) infinite}
@@ -321,6 +321,7 @@
 
   <script data-scroll-typing>
     (() => {
+      try {
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduceMotion || !("IntersectionObserver" in window)) return;
 
@@ -395,6 +396,14 @@
       }, {threshold:0.08, rootMargin:"0px 0px -35px 0px"});
 
       prepared.forEach(item => observer.observe(item.element));
+      } catch (error) {
+        // Fail open: never leave any text hidden if this enhancement encounters an error.
+        document.documentElement.classList.remove("typing-ready");
+        document.querySelectorAll(".typing-char").forEach(character => {
+          character.classList.add("is-typed");
+          character.classList.remove("is-current");
+        });
+      }
     })();
   </script>
 
