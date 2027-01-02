@@ -2,83 +2,63 @@
 
 ### AI Automation Developer | Workflow Automation | Python & API Integrations
 
-I design and build practical automation workflows that help businesses handle repetitive tasks, organise information, and move work between the tools they already use.
+I build practical automation workflows and software tools that help people organise information, reduce repetitive work and handle important tasks more reliably.
 
-My focus is on turning a business process into a clear workflow, connecting the right tools, validating the data, and making sure important cases reach a human when needed.
+My approach is to understand the process first, map the steps, connect the right tools, validate the data and make sure exceptions reach a person when needed.
 
 **Based in:** Lagos, Nigeria  
-**Open to:** Remote opportunities in AI automation, workflow development, and business process automation.
+**Open to:** Remote opportunities in AI automation, workflow development and business process automation.
 
 ---
 
-## What I Work With
+## Skills
 
-- **Workflow automation:** n8n, Zapier, Make
+- **Workflow automation:** n8n, Make, Zapier
 - **Integrations:** REST APIs, webhooks, JSON
 - **Programming:** Python, JavaScript
-- **Business tools:** Google Sheets, Gmail, Telegram
-- **AI workflow design:** Prompt engineering, AI-assisted information processing
-- **Process design:** Workflow mapping, validation, human-in-the-loop review
+- **Data quality:** Spreadsheet cleaning, validation, CSV processing
+- **AI workflows:** Prompt design, AI-assisted information processing
+- **Reliability:** Testing, error handling, edge cases and documentation
 
 ---
 
-## Selected Projects
+## Projects
+
+### SchoolConnect
+A multi-school AI assistant platform prototype with a central control centre for school onboarding, knowledge configuration and activation. Planned capabilities include student enquiries, announcements and parent support.
+
+### ClearSheet
+An AI-assisted spreadsheet cleaning tool focused on uploaded data validation, controlled corrections and clear error and warning reports. Built with local encrypted storage and tested with problematic file inputs.
 
 ### Email Intelligence & Deadline Tracker
-An n8n workflow that turns incoming email information into actionable tasks, identifies urgency and approaching deadlines, and sends Telegram notifications so important items are easier to spot.
+An n8n workflow that reviews incoming Gmail messages, highlights important information and sends Telegram alerts for urgent items or deadlines approaching within 48 hours, with a link to the original email.
 
-**Tools:** n8n, Gmail, Google Sheets, Telegram  
-[View project](https://github.com/ekanemlawrencetech-prog/email-intelligence-deadline-tracker)
+[View repository](https://github.com/ekanemlawrencetech-prog/email-intelligence-deadline-tracker)
 
-### Enquiry-to-Summary Pipeline
-A practical pipeline built around sample service enquiries. It cleans and organises records, prepares summaries, and flags cases for human review. Messages are not automatically sent.
+### Palmcrest Dental Clinic Automation
+A clinic feedback workflow that stores submitted feedback separately and sends email notifications when negative feedback needs attention. Built as a practical cohort project.
 
-**Tools:** Python, CSV, data validation, prompt design  
-[View project](https://github.com/ekanemlawrencetech-prog/logicfast-day5-enquiry-to-summary-pipeline)
+[View repository](https://github.com/ekanemlawrencetech-prog/palmcrest-dental-clinic-automation)
 
-### API & Webhook Validator
-A local validation project that tests sample JSON payloads, separates accepted and rejected records, and includes automated tests. It demonstrates validation logic; it does not connect to a live API endpoint.
+### Landmark College Assistant
+A working prototype concept for a website-embedded assistant supporting student and parent enquiries, announcements and staff-managed information.
 
-**Tools:** Python, JSON, API concepts, webhooks, testing  
-[View project](https://github.com/ekanemlawrencetech-prog/logicfast-day6-api-webhook-validator)
-
-### Python File Organizer
-A file-management utility that sorts files into categories, cleans filenames, handles duplicates, and supports dry-run and safe-copy behaviour to protect originals.
-
-**Tools:** Python, file handling, automation  
-[View project](https://github.com/ekanemlawrencetech-prog/logicfast-day3-python-file-organizer)
-
-### No-Code Workflow Blueprint
-A documented workflow design for handling service enquiries, including duplicate checks, validation, human approval, and notifications.
-
-**Tools:** Workflow design, process mapping, no-code automation  
-[View project](https://github.com/ekanemlawrencetech-prog/logicfast-day7-no-code-workflow-blueprint)
-
-### Data Cleaning Automation
-A formula-driven spreadsheet project for cleaning and checking sample contact records, identifying duplicates and missing information without macros or VBA.
-
-**Tools:** Excel, formulas, data quality checks  
-[View project](https://github.com/ekanemlawrencetech-prog/logicfast-day2-data-cleaning-automation)
+### Clothing Store Order Management Automation
+A planned workflow for organising clothing orders, tracking order stages and reducing manual follow-up. This project is still in the planning stage.
 
 ---
 
-## Professional Development
+## Experience & Learning
 
-Currently completing practical project work through the **LogicFast AI Automation Internship**, developing skills in process mapping, data cleaning, Python automation, prompt design, and workflow implementation.
+Practical experience includes process mapping, spreadsheet cleaning and validation, Python file handling, prompt evaluation and workflow requirements.
 
----
-
-## What I'm Looking For
-
-Remote opportunities and collaborations involving:
-- AI and business process automation
-- Workflow automation development
-- API and webhook integrations
-- Automation support and implementation
+Additional learning through TS Academy / Aurora Cohort, OpenAI Academy and independent project development.
 
 ---
 
 ## Connect
 
-- **GitHub:** [ekanemlawrencetech-prog](https://github.com/ekanemlawrencetech-prog)
-- **LinkedIn:** [Connect with me on LinkedIn](https://www.linkedin.com/in/lawrence-ekanem-0b6574438/)
+- **Portfolio:** https://ekanemlawrencetech-prog.github.io/
+- **GitHub:** https://github.com/ekanemlawrencetech-prog
+- **LinkedIn:** https://www.linkedin.com/in/lawrence-ekanem-0b6574438/
+- **Email:** lawrenceekanemtech@gmail.com
