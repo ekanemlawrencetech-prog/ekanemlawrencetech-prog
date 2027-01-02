@@ -145,13 +145,6 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skip-link{transition:none}}
     @media(max-width:360px){.wrap{width:calc(100% - 24px)}.nav{gap:7px}.brand{font-size:12px;letter-spacing:.04em}.navlinks{gap:5px;font-size:9px}}
 
-    /* Scroll-triggered typing effect: additive, layout-preserving */
-    html.typing-ready .typing-char{opacity:0;transition:opacity .02s linear}
-    .typing-char.is-typed{opacity:1}
-    .typing-char.is-current{position:relative}
-    .typing-char.is-current::after{content:"";position:absolute;left:100%;top:.04em;width:2px;height:.92em;background:currentColor;animation:typingCursorBlink .75s steps(2,start) infinite}
-    @keyframes typingCursorBlink{to{visibility:hidden}}
-    @media(prefers-reduced-motion:reduce){.typing-char{opacity:1!important;transition:none!important}.typing-char.is-current::after{display:none!important}}
   </style>
 </head>
 <body>
@@ -330,82 +323,7 @@
         .filter(element => element.textContent.trim() && !element.closest("a, button, nav, .navlinks"));
 
       const prepared = [];
-      const segmenter = typeof Intl !== "undefined" && Intl.Segmenter
-        ? new Intl.Segmenter(undefined, {granularity:"grapheme"})
-        : null;
-
-      targets.forEach(element => {
-        const fullText = element.textContent;
-        if (!fullText.trim()) return;
-        element.setAttribute("aria-label", fullText);
-
-        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-        const textNodes = [];
-        while (walker.nextNode()) textNodes.push(walker.currentNode);
-
-        const characterSpans = [];
-        textNodes.forEach(node => {
-          const value = node.nodeValue;
-          if (!value || !value.trim()) return;
-          const pieces = segmenter
-            ? Array.from(segmenter.segment(value), part => part.segment)
-            : Array.from(value);
-          const fragment = document.createDocumentFragment();
-          pieces.forEach(piece => {
-            if (/^\s+$/.test(piece)) {
-              fragment.appendChild(document.createTextNode(piece));
-            } else {
-              const span = document.createElement("span");
-              span.className = "typing-char";
-              span.setAttribute("aria-hidden", "true");
-              span.textContent = piece;
-              fragment.appendChild(span);
-              characterSpans.push(span);
-            }
-          });
-          node.parentNode.replaceChild(fragment, node);
-        });
-
-        if (!characterSpans.length) return;
-        prepared.push({element, characterSpans});
-      });
-
-      if (!prepared.length) return;
-      document.documentElement.classList.add("typing-ready");
-
-      const observer = new IntersectionObserver((entries, activeObserver) => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          const item = prepared.find(candidate => candidate.element === entry.target);
-          if (!item) return;
-          activeObserver.unobserve(entry.target);
-
-          const count = item.characterSpans.length;
-          const interval = Math.min(38, 3000 / count);
-          let currentCharacter = null;
-          item.characterSpans.forEach((character, index) => {
-            window.setTimeout(() => {
-              character.classList.add("is-typed");
-              if (currentCharacter) currentCharacter.classList.remove("is-current");
-              currentCharacter = character;
-              if (index < count - 1) character.classList.add("is-current");
-              else character.classList.remove("is-current");
-            }, Math.round(index * interval));
-          });
-        });
-      }, {threshold:0.08, rootMargin:"0px 0px -35px 0px"});
-
-      prepared.forEach(item => observer.observe(item.element));
-      } catch (error) {
-        // Fail open: never leave any text hidden if this enhancement encounters an error.
-        document.documentElement.classList.remove("typing-ready");
-        document.querySelectorAll(".typing-char").forEach(character => {
-          character.classList.add("is-typed");
-          character.classList.remove("is-current");
-        });
-      }
-    })();
-  </script>
+      const segmenter = typeof Intl !== "undefined" && Intl.S
 
 </body>
 </html>
