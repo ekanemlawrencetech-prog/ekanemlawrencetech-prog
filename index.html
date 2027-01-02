@@ -40,6 +40,26 @@
     .btn:hover{border-color:rgba(121,229,197,.55)}
     .footer{border-top:1px solid var(--line);margin-top:30px}
     @media(max-width:760px){.hero{padding:76px 0;gap:38px}section{padding:66px 0}.project{padding:23px}}
+
+    /* Living automation network visual */
+    .hero{position:relative;isolation:isolate}
+    .network-scene{position:absolute;z-index:-1;right:-105px;top:5px;width:min(67%,760px);height:calc(100% - 10px);pointer-events:none;opacity:.76;overflow:visible}
+    .network-scene svg{width:100%;height:100%;overflow:visible}
+    .network-lines{animation:networkBreath 5s ease-in-out infinite alternate}
+    .network-orbits{transform-origin:50% 50%;animation:orbitDrift 28s linear infinite}
+    .node{fill:#79e5c5;transform-box:fill-box;transform-origin:center;animation:nodePulse 2.8s ease-in-out infinite}
+    .node-b,.node-e,.node-h{animation-delay:.8s;fill:#91b4ff}
+    .node-c,.node-f{animation-delay:1.5s}
+    .data-packets circle{fill:#e0fff5;filter:drop-shadow(0 0 7px #79e5c5)}
+    .float-chip{position:absolute;padding:9px 13px;border:1px solid rgba(121,229,197,.25);border-radius:10px;background:rgba(9,18,32,.78);backdrop-filter:blur(10px);color:#c8f8e9;font-size:10px;font-weight:800;letter-spacing:.13em;box-shadow:0 12px 35px #0004;animation:floatChip 6s ease-in-out infinite}
+    .chip-ai{top:18%;right:13%}.chip-flow{top:54%;right:1%;animation-delay:-2s}.chip-data{bottom:13%;right:34%;animation-delay:-4s}
+    @keyframes nodePulse{0%,100%{opacity:.62;transform:scale(.8)}50%{opacity:1;transform:scale(1.55)}}
+    @keyframes networkBreath{from{stroke-opacity:.18}to{stroke-opacity:.52}}
+    @keyframes orbitDrift{to{transform:rotate(360deg)}}
+    @keyframes floatChip{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-13px,0)}}
+    @media(max-width:760px){.network-scene{right:-30%;top:15%;width:100%;height:72%;opacity:.3}.float-chip{font-size:8px;padding:7px 9px}.chip-flow{right:0}}
+    @media(prefers-reduced-motion:reduce){.network-scene *,.float-chip{animation:none!important}.data-packets{display:none}}
+
   </style>
 </head>
 <body>
@@ -49,6 +69,42 @@
   </header>
   <main>
     <div class="wrap hero" id="top">
+      <div class="network-scene" aria-hidden="true">
+        <svg viewBox="0 0 720 520" role="presentation">
+          <defs>
+            <radialGradient id="networkGlow"><stop offset="0" stop-color="#79e5c5" stop-opacity=".28"/><stop offset="1" stop-color="#79e5c5" stop-opacity="0"/></radialGradient>
+            <filter id="softGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle cx="370" cy="250" r="230" fill="url(#networkGlow)"/>
+          <g class="network-lines" fill="none" stroke="#83b9d9" stroke-opacity=".32" stroke-width="1.2">
+            <path d="M90 150 220 95 350 165 500 90 625 175 520 310 390 390 235 330 90 390 90 150"/>
+            <path d="M220 95 235 330 350 165 390 390 520 310 500 90 350 165 625 175"/>
+            <path d="M90 150 350 165 625 175M90 390 390 390 520 310M220 95 500 90"/>
+            <path d="M235 330 520 310 625 175M90 150 235 330 390 390"/>
+          </g>
+          <g class="network-orbits" fill="none" stroke="#79e5c5" stroke-opacity=".22" stroke-dasharray="3 9">
+            <ellipse cx="360" cy="245" rx="270" ry="145" transform="rotate(-24 360 245)"/>
+            <ellipse cx="360" cy="245" rx="210" ry="110" transform="rotate(38 360 245)"/>
+          </g>
+          <g filter="url(#softGlow)">
+            <circle class="node node-a" cx="90" cy="150" r="5"/><circle class="node node-b" cx="220" cy="95" r="6"/>
+            <circle class="node node-c" cx="350" cy="165" r="8"/><circle class="node node-d" cx="500" cy="90" r="5"/>
+            <circle class="node node-e" cx="625" cy="175" r="6"/><circle class="node node-f" cx="520" cy="310" r="7"/>
+            <circle class="node node-g" cx="390" cy="390" r="5"/><circle class="node node-h" cx="235" cy="330" r="7"/>
+            <circle class="node node-i" cx="90" cy="390" r="4"/>
+          </g>
+          <g class="data-packets">
+            <circle r="4"><animateMotion dur="5s" repeatCount="indefinite" path="M90 150 L220 95 L350 165 L500 90 L625 175"/></circle>
+            <circle r="3"><animateMotion dur="6.5s" repeatCount="indefinite" path="M90 390 L235 330 L390 390 L520 310 L625 175"/></circle>
+            <circle r="3.5"><animateMotion dur="7s" repeatCount="indefinite" path="M220 95 L235 330 L520 310 L500 90"/></circle>
+            <circle r="2.5"><animateMotion dur="8s" repeatCount="indefinite" path="M625 175 L350 165 L90 150"/></circle>
+          </g>
+        </svg>
+        <div class="float-chip chip-ai">✳ AI ENGINE</div>
+        <div class="float-chip chip-flow">↗ WORKFLOW</div>
+        <div class="float-chip chip-data">⌘ DATA FLOW</div>
+      </div>
+
       <div>
         <div class="eyebrow">AI Automation · Workflow Development · Integrations</div>
         <h1>I build practical systems that make <em>work flow better.</em></h1>
