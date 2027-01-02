@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lawrence Ekanem — AI automation developer building practical workflows, integrations and useful software tools.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Lawrence Ekanem — AI Automation & Workflow Developer</title>
+  <style>
+    :root{--bg:#090e1b;--panel:#111a2d;--panel2:#151f35;--text:#eef3ff;--muted:#a4b0c6;--line:rgba(174,194,230,.15);--accent:#72e0c0;--blue:#82aaff;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 0%,#172a43 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--accent)}.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.navlinks a:hover,.textlink:hover{color:var(--accent)}
+    .hero{padding:104px 0 92px;display:grid;grid-template-columns:1.3fr .7fr;gap:64px;align-items:center}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(42px,6.6vw,76px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 22px;max-width:760px}.hero h1 em{font-style:normal;color:var(--accent)}.lead{color:#bac6da;font-size:18px;max-width:650px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.btn{padding:12px 19px;border-radius:9px;font-weight:750;font-size:14px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:9px}.btn.primary{background:var(--accent);color:#07131b;border-color:var(--accent)}.btn:hover{transform:translateY(-2px)}.hero-card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(28,45,70,.9),rgba(14,22,39,.9));padding:28px;border-radius:18px;box-shadow:0 28px 90px #0005}.orb{width:58px;height:58px;border-radius:17px;background:linear-gradient(135deg,var(--accent),var(--blue));display:grid;place-items:center;color:#07131b;font-size:25px;font-weight:900}.hero-card h3{margin:24px 0 7px;font-size:20px}.hero-card p{margin:0;color:var(--muted);font-size:14px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.chip{font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;color:#cbd6e9}
+    section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:30px}.section-head h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:7px 0 0}.section-head p{max-width:470px;color:var(--muted);margin:0;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.project{padding:25px;border:1px solid var(--line);background:linear-gradient(150deg,rgba(20,31,52,.94),rgba(13,20,36,.94));border-radius:15px;display:flex;flex-direction:column;min-height:260px;transition:.2s}.project:hover{border-color:rgba(114,224,192,.5);transform:translateY(-3px)}.project-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800}.status{font-size:11px;color:#c5d0e2;border:1px solid var(--line);padding:4px 8px;border-radius:99px}.project h3{font-size:21px;margin:19px 0 8px;letter-spacing:-.02em}.project p{color:var(--muted);font-size:14px;margin:0 0 18px}.tools{color:#cbd6e9;font-size:12px;margin-top:auto}.project a{color:var(--accent);font-weight:700;font-size:13px;margin-top:15px;display:inline-block}.project a:hover{text-decoration:underline}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:50px}.about p{color:var(--muted)}.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.skill{padding:15px;border:1px solid var(--line);border-radius:10px;background:#10192a}.skill b{display:block;font-size:14px}.skill span{color:var(--muted);font-size:12px}
+    .experience{display:grid;grid-template-columns:180px 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}.experience .date{color:var(--accent);font-size:13px;font-weight:700}.experience h3{margin:0 0 5px}.experience p{margin:0;color:var(--muted);font-size:14px}.contact{border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#14253a,#11192b);padding:36px;display:flex;justify-content:space-between;align-items:center;gap:28px}.contact h2{margin:0 0 8px;font-size:30px}.contact p{color:var(--muted);margin:0}.contact-links{display:flex;gap:12px;flex-wrap:wrap}.footer{padding:30px 0;color:#7f8ca4;font-size:12px;display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:760px){.navlinks{gap:12px;font-size:12px}.hero{grid-template-columns:1fr;padding:72px 0;gap:36px}.hero-card{max-width:520px}.grid,.about{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.experience{grid-template-columns:1fr;gap:5px}.contact{display:block}.contact-links{margin-top:22px}}@media(max-width:460px){.wrap{width:min(100% - 30px,var(--max))}.nav{height:68px}.navlinks a:nth-child(2){display:none}.hero h1{font-size:43px}.project{padding:20px}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#top">LAWRENCE<span>.</span></a>
+    <nav class="navlinks" aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <div class="wrap hero" id="top">
+      <div>
+        <div class="eyebrow">AI Automation · Workflow Development · Integrations</div>
+        <h1>I build practical systems that make <em>work flow better.</em></h1>
+        <p class="lead">I'm Lawrence Ekanem, an AI automation developer based in Lagos, Nigeria. I design workflows, connect tools and build useful software that helps people organise information and reduce repetitive work.</p>
+        <div class="actions"><a class="btn primary" href="#work">Explore my work <span>↗</span></a><a class="btn" href="mailto:lawrenceekanemtech@gmail.com">Get in touch</a></div>
+      </div>
+      <aside class="hero-card">
+        <div class="orb">LE</div>
+        <h3>From process to working solution.</h3>
+        <p>I focus on understanding the task first, building a clear workflow, validating what goes through it and handling the cases that need human attention.</p>
+        <div class="chips"><span class="chip">n8n</span><span class="chip">Make</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">APIs</span><span class="chip">Webhooks</span></div>
+      </aside>
+    </div>
+
+    <section id="work"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Selected work</div><h2>Projects I've been building</h2></div><p>A mix of automation workflows, software prototypes and practical builds. Each project is labelled honestly by its current stage.</p></div>
+      <div class="grid">
+        <article class="project"><div class="project-top"><span class="tag">Multi-school platform</span><span class="status">Prototype</span></div><h3>SchoolConnect</h3><p>A multi-school AI assistant platform concept with a central control centre for onboarding schools, configuring their information and managing activation. Planned features include student enquiries, announcements and parent support.</p><div class="tools">Platform design · AI assistant · Admin workflows</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Data quality tool</span><span class="status">In development</span></div><h3>ClearSheet</h3><p>An AI-assisted spreadsheet cleaning tool focused on validating uploaded data, applying controlled corrections and reporting errors and warnings. Built with local encrypted storage and tested against problematic file inputs.</p><div class="tools">Python · Data validation · SQLite · File handling</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Email automation</span><span class="status">Built & tested</span></div><h3>Email Intelligence & Deadline Tracker</h3><p>An n8n workflow that reviews incoming Gmail messages, highlights important information and sends Telegram alerts for urgent items or deadlines approaching within 48 hours, with a link back to the original email.</p><div class="tools">n8n · Gmail · Telegram · Workflow logic</div><a href="https://github.com/ekanemlawrencetech-prog/email-intelligence-deadline-tracker" target="_blank" rel="noreferrer">View GitHub repository ↗</a></article>
+        <article class="project"><div class="project-top"><span class="tag">Clinic workflow</span><span class="status">Cohort project</span></div><h3>Palmcrest Dental Clinic Automation</h3><p>A clinic feedback workflow that stores submitted feedback separately and sends an email notification when negative feedback needs attention. Designed and tested as a practical automation exercise.</p><div class="tools">n8n · Forms · Data storage · Email notifications</div><a href="https://github.com/ekanemlawrencetech-prog/palmcrest-dental-clinic-automation" target="_blank" rel="noreferrer">View GitHub repository ↗</a></article>
+        <article class="project"><div class="project-top"><span class="tag">Education assistant</span><span class="status">Working prototype</span></div><h3>Landmark College Assistant</h3><p>A website-embedded assistant concept for answering student and parent enquiries, sharing announcements and supporting staff-managed information through an authenticated admin area.</p><div class="tools">AI assistant · n8n backend concept · Admin dashboard</div></article>
+        <article class="project"><div class="project-top"><span class="tag">Business automation</span><span class="status">Planned build</span></div><h3>Clothing Store Order Management</h3><p>A planned workflow to organise clothing orders, track order stages and reduce manual follow-up for a small retail operation. This project is still on the roadmap.</p><div class="tools">Workflow automation · Order tracking · Notifications</div></article>
+      </div>
+    </div></section>
+
+    <section id="about"><div class="wrap about">
+      <div><div class="eyebrow">A little about me</div><h2 style="font-size:38px;line-height:1.15;letter-spacing:-.04em;margin:10px 0 18px">I like solving the process behind the problem.</h2><p>I approach automation by first understanding how work is currently done. Then I map the steps, identify where information can get lost, connect the tools and test the workflow with normal and edge-case scenarios.</p><p>I'm continuing to grow across AI automation, workflow development and software building, with a strong interest in practical solutions for education and small businesses.</p><p><strong style="color:#eef3ff">Based in:</strong> Lagos, Nigeria<br><strong style="color:#eef3ff">Work preference:</strong> Remote opportunities</p></div>
+      <div class="skills">
+        <div class="skill"><b>Workflow automation</b><span>n8n · Make · Zapier</span></div>
+        <div class="skill"><b>Integrations</b><span>REST APIs · Webhooks · JSON</span></div>
+        <div class="skill"><b>Programming</b><span>Python · JavaScript</span></div>
+        <div class="skill"><b>Data quality</b><span>Cleaning · Validation · CSV</span></div>
+        <div class="skill"><b>AI workflows</b><span>Prompt design · AI-assisted processing</span></div>
+        <div class="skill"><b>Reliability</b><span>Testing · Error handling · Documentation</span></div>
+      </div>
+    </div></section>
+
+    <section id="experience"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Experience & learning</div><h2>Building my skills through practice</h2></div></div>
+      <div class="experience"><div class="date">Dec 2026 — Present</div><div><h3>AI & Automation Intern</h3><p>Practical remote internship work involving process mapping, spreadsheet cleaning and validation, Python file handling, prompt evaluation and workflow requirements.</p></div></div>
+      <div class="experience"><div class="date">Ongoing learning</div><div><h3>AI Automation & Workflow Development</h3><p>Additional learning through TS Academy / Aurora Cohort and OpenAI Academy, alongside independent project work.</p></div></div>
+    </div></section>
+
+    <section id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">Let's connect</div><h2>Have a workflow worth improving?</h2><p>I'm open to remote opportunities, collaborations and practical automation projects.</p></div><div class="contact-links"><a class="btn primary" href="mailto:lawrenceekanemtech@gmail.com">Email me ↗</a><a class="btn" href="https://www.linkedin.com/in/lawrence-ekanem-0b6574438/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="btn" href="https://github.com/ekanemlawrencetech-prog" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></div></section>
+  </main>
+  <footer class="wrap footer"><span>© 2027 Lawrence Ekanem</span><span>Designed and built with care.</span></footer>
+</body>
+</html>
