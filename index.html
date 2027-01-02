@@ -60,6 +60,22 @@
     @media(max-width:760px){.network-scene{right:-30%;top:15%;width:100%;height:72%;opacity:.3}.float-chip{font-size:8px;padding:7px 9px}.chip-flow{right:0}}
     @media(prefers-reduced-motion:reduce){.network-scene *,.float-chip{animation:none!important}.data-packets{display:none}}
 
+  
+    /* Connected four-stage process flow */
+    .process-flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+    .process-flow:before{content:"";position:absolute;z-index:0;left:10%;right:10%;top:42px;height:1px;background:linear-gradient(90deg,rgba(121,229,197,.15),rgba(121,229,197,.65),rgba(145,180,255,.65),rgba(121,229,197,.15));box-shadow:0 0 12px rgba(121,229,197,.22)}
+    .process-flow:after{content:"";position:absolute;z-index:2;top:38px;left:10%;width:8px;height:8px;border-radius:50%;background:#e0fff5;box-shadow:0 0 8px 3px rgba(121,229,197,.65);animation:flowTravel 8s linear infinite}
+    .process-step{z-index:1;min-width:0;min-height:285px;padding:27px 21px;background:linear-gradient(150deg,rgba(20,34,55,.98),rgba(10,19,34,.99))}
+    .process-step .project-top{min-height:30px;position:relative;z-index:2}
+    .process-step .tag{background:#142238;padding:5px 8px;border:1px solid rgba(121,229,197,.2);border-radius:7px}
+    .process-step h3{font-size:19px;margin-top:22px}
+    .step-note{margin-top:auto;padding-top:14px;color:var(--accent);font-size:11px;letter-spacing:.03em;border-top:1px solid rgba(121,229,197,.13)}
+    @keyframes flowTravel{0%{left:10%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:90%;opacity:0}}
+    @media(max-width:900px){.process-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.process-flow:before,.process-flow:after{display:none}.process-step{min-height:255px}}
+    @media(max-width:600px){.process-flow{grid-template-columns:1fr;gap:13px;padding-left:19px}.process-flow:before{display:block;left:5px;right:auto;top:24px;bottom:24px;width:1px;height:auto;background:linear-gradient(180deg,rgba(121,229,197,.2),rgba(121,229,197,.7),rgba(145,180,255,.35))}.process-flow:after{display:block;left:1px;top:24px;animation:flowTravelVertical 9s linear infinite}.process-step{min-height:0;padding:23px 20px}.process-step h3{margin-top:14px}.step-note{margin-top:8px}}
+    @keyframes flowTravelVertical{0%{top:24px;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:calc(100% - 32px);opacity:0}}
+    @media(prefers-reduced-motion:reduce){.process-flow:after{animation:none}}
+
   </style>
 </head>
 <body>
@@ -154,11 +170,11 @@
 
     <section id="approach"><div class="wrap">
       <div class="section-head"><div><div class="eyebrow">My approach</div><h2>How I turn ideas into useful systems</h2></div><p>I combine practical problem-solving with structured design, careful testing and clear documentation.</p></div>
-      <div class="grid">
-        <article class="project"><div class="project-top"><span class="tag">01 · Understand</span></div><h3>Map the process</h3><p>Understand the current workflow, identify bottlenecks and define what a successful result should look like.</p></article>
-        <article class="project"><div class="project-top"><span class="tag">02 · Build</span></div><h3>Connect the pieces</h3><p>Design the workflow, integrate the required tools and build around the real needs of the process.</p></article>
-        <article class="project"><div class="project-top"><span class="tag">03 · Validate</span></div><h3>Test real scenarios</h3><p>Check expected behaviour, edge cases, invalid inputs and situations that need human attention.</p></article>
-        <article class="project"><div class="project-top"><span class="tag">04 · Improve</span></div><h3>Make it dependable</h3><p>Refine the workflow, handle errors clearly and document how the solution works.</p></article>
+      <div class="process-flow">
+        <article class="project process-step"><div class="project-top"><span class="tag">01 · Understand</span></div><h3>Map the process</h3><p>Understand the current workflow, identify bottlenecks and define what a successful result should look like.</p><span class="step-note">Start with the problem</span></article>
+        <article class="project process-step"><div class="project-top"><span class="tag">02 · Build</span></div><h3>Connect the pieces</h3><p>Design the workflow, integrate the required tools and build around the real needs of the process.</p><span class="step-note">Turn the map into a system</span></article>
+        <article class="project process-step"><div class="project-top"><span class="tag">03 · Validate</span></div><h3>Test real scenarios</h3><p>Check expected behaviour, edge cases, invalid inputs and situations that need human attention.</p><span class="step-note">Prove it works in practice</span></article>
+        <article class="project process-step"><div class="project-top"><span class="tag">04 · Improve</span></div><h3>Make it dependable</h3><p>Refine the workflow, handle errors clearly and document how the solution works.</p><span class="step-note">Ready for consistent use</span></article>
       </div>
     </div></section>
 
