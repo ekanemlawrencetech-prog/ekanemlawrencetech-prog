@@ -145,7 +145,13 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skip-link{transition:none}}
     @media(max-width:360px){.wrap{width:calc(100% - 24px)}.nav{gap:7px}.brand{font-size:12px;letter-spacing:.04em}.navlinks{gap:5px;font-size:9px}}
 
-  </style>
+      /* Typing effect is restricted to the single hero heading. */
+    .typing-running .typing-char{visibility:hidden}
+    .typing-running .typing-char.typing-visible{visibility:visible}
+    .typing-running::after{content:"";display:inline-block;height:.82em;border-right:2px solid currentColor;margin-left:2px;vertical-align:-.08em;animation:typing-caret .75s steps(1,end) infinite}
+    @keyframes typing-caret{50%{opacity:0}}
+    @media(prefers-reduced-motion:reduce){.typing-running::after{animation:none}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -314,16 +320,60 @@
 
   <script data-scroll-typing>
     (() => {
+      const heading = document.querySelector("main h1");
+      const exactText = "I build practical systems that make work flow better.";
+      if (!heading || heading.textContent.trim().replace(/\\s+/g, " ") !== exactText) return;
+
+      const originalHTML = heading.innerHTML;
       try {
-      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduceMotion || !("IntersectionObserver" in window)) return;
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion || !("IntersectionObserver" in window)) return;
 
-      // Animate headings and paragraph copy only. Navigation, links, buttons and labels are untouched.
-      const targets = Array.from(document.querySelectorAll("main h1, main h2, main h3, main p"))
-        .filter(element => element.textContent.trim() && !element.closest("a, button, nav, .navlinks"));
+        const fullText = heading.textContent;
+        heading.setAttribute("aria-label", fullText);
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
 
-      const prepared = [];
-      const segmenter = typeof Intl !== "undefined" && Intl.S
+        const characters = [];
+        textNodes.forEach(node => {
+          const fragment = document.createDocumentFragment();
+          Array.from(node.nodeValue).forEach(character => {
+            const span = document.createElement("span");
+            span.className = "typing-char";
+            span.setAttribute("aria-hidden", "true");
+            span.textContent = character;
+            fragment.appendChild(span);
+            characters.push(span);
+          });
+          node.parentNode.replaceChild(fragment, node);
+        });
 
+        if (!characters.length) return;
+
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          currentObserver.disconnect();
+          heading.classList.add("typing-running");
+          let index = 0;
+          const typeNext = () => {
+            if (index >= characters.length) {
+              heading.classList.remove("typing-running");
+              return;
+            }
+            characters[index].classList.add("typing-visible");
+            index += 1;
+            window.setTimeout(typeNext, 35);
+          };
+          typeNext();
+        }, { threshold: 0.25 });
+        observer.observe(heading);
+      } catch (error) {
+        heading.innerHTML = originalHTML;
+        heading.removeAttribute("aria-label");
+        heading.classList.remove("typing-running");
+      }
+    })();
+  </script>
 </body>
 </html>
